@@ -72,3 +72,57 @@ Una vez configurado se podrán mandar correos electrónicos haciendo solicitudes
 ```
 http://localhost:8080/RESTfulWS/api/v1/notify?subject=ASUNTO&message=Hello&toAddress=aMail@gmail.com&ccAddress=anotherMail@gmail.com
 ```
+
+#### Instalación y uso
+
+| Entorno recomendado | |
+| - | - |
+| Java JDK 1.8 | [Link](https://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html) |
+| Tomcat 8.5 | `brew install tomcat@8` ó [Link](https://tomcat.apache.org/download-80.cgi) |
+| Eclipse JEE | `brew cask install eclipse-jee` ó [Link](https://www.eclipse.org/downloads/packages/release/2019-03/r/eclipse-ide-enterprise-java-developers) |
+| Postman | `brew cask install postman` ó [Postman](https://www.getpostman.com/) |
+
+1. Clonar este repositorio:
+```
+git clone https://github.com/ricardo2728814/RESTfulWS.git
+```
+2. Abrir el proyecto utilizando alguna IDE compatible, los siguientes pasos darán detalles específicos para Eclipse JEE.
+3. Configurar proyecto: se asegurará que en el _build path_ estén las dependencias de Maven, Java (este proyecto está hecho para Java 1.8) y las librerías del servidor (este proyecto está hecho para Tomcat 8.5).
+4. Validar la faceta del proyecto y asegurarse que cumpla con:
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<faceted-project>
+  <runtime name="Apache Tomcat v8.5"/>
+  <fixed facet="java"/>
+  <fixed facet="jst.web"/>
+  <fixed facet="wst.jsdt.web"/>
+  <installed facet="java" version="1.8"/>
+  <installed facet="wst.jsdt.web" version="1.0"/>
+  <installed facet="jst.web" version="3.1"/>
+</faceted-project>
+```
+Se puede modificar directamente en eclipse o en el archivo `.settings/org.eclipse.wst.common.project.facet.core.xml` ubicado en la base del proyecto. (En Windows puede ser distinto).
+
+5. Bajar todas las dependencias de Maven:
+```
+[Click derecho en el proyecto] > Maven > Update Project
+```
+
+Ahora el proyecto debería estar listo de usar:
+* Correr desde eclipse (El servidor debe estar previamente configurado):
+```
+[Click derecho en el proyecto] > Run As > Run on Server
+```
+* Para generar WAR correr:
+```
+mvn install
+mvn package
+```
+* Generar WAR en Eclipse:
+```
+[Click derecho en el proyecto] > Run As > Maven install
+```
+
+Los archivos WAR deberían aparecer en la carpeta `target`, para esto es recomendable usar el explorador de archivos ya que no siempre aparece en Eclipse.
+
+Para probar este proyecto es recomendable utilizar [Postman](https://www.getpostman.com/) para realizar las solicitudes HTTP.
