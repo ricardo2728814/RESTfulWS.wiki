@@ -126,3 +126,6 @@ mvn package
 Los archivos WAR deberían aparecer en la carpeta `target`, para esto es recomendable usar el explorador de archivos ya que no siempre aparece en Eclipse.
 
 Para probar este proyecto es recomendable utilizar [Postman](https://www.getpostman.com/) para realizar las solicitudes HTTP.
+
+#### Postman
+Los endpoints pueden ser probados utilizando Postman, en el repositorio existe un archivo `rrf_RESTfulWS.postman_collection.json` el cual es una colección de solicitudes HTTP de Postman que funcionarán con el proyecto.
